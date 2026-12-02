@@ -1,9 +1,6 @@
 package com.beelive.arrays.datastrcuture;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Graph <T>{
 
@@ -37,6 +34,31 @@ public class Graph <T>{
         }
     }
 
+    public List<T> bfs(T start){
+        List<T> visitedOrder = new ArrayList<>();
+
+        if( ! adjList.containsKey(start) )return visitedOrder;
+
+        Set<T> visited = new HashSet<>();
+        Queue<T> queue = new LinkedList<>();
+
+        visited.add(start);
+        queue.offer(start);
+
+        while (!queue.isEmpty()){
+            T current = queue.poll();
+            visitedOrder.add(current);
+            for(T neighbor : adjList.get(current)){
+                if(!visited.contains(neighbor)){
+                    visited.add(neighbor);
+                    queue.offer(neighbor);
+
+                }
+            }
+        }
+        return visitedOrder;
+    }
+
 
     public static void main(String[] args) {
         Graph<Integer> graph= new Graph<>(false) ;
@@ -44,9 +66,14 @@ public class Graph <T>{
         graph.addEdge(2,3);
         graph.addEdge(1,4);
         graph.addEdge(3,4);
-        graph.addEdge(1,4);
+        //graph.addEdge(1,4);
 
-        graph.printGraph();
+        //graph.printGraph();
+
+        for (Integer bf : graph.bfs(1)) {
+            System.out.println(bf);
+        }
+
 
     }
 
