@@ -1,4 +1,4 @@
-package com.beelive.arrays.problems.arrays;
+package com.beelive.problems.arrays;
 
 /**
  * PROBLEM: Trapping Rain Water

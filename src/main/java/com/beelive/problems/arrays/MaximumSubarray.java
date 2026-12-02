@@ -1,4 +1,4 @@
-package com.beelive.arrays.problems.arrays;
+package com.beelive.problems.arrays;
 public class MaximumSubarray {
     public static int maxSubArray(int[] nums) {
         int currentSum = nums[0];

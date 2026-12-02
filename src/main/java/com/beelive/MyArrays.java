@@ -1,4 +1,4 @@
-package com.beelive.arrays.datastrcuture;
+package com.beelive;
 /**
  * MyArrays.java
  *
